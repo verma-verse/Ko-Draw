@@ -2,19 +2,17 @@
 
 ### Introduction
 
-A web-application designed for team-colleberation, drawing ,editing in the canvas with features to save download, share.
+A collaborative web whiteboard for drawing, editing, saving and sharing canvases in real time.
 
 ### Tech stack
 
-MERN
+React, Node.js, Express, MongoDB and Socket.IO
 
 ### Team Members
 
-| Name         | Mobile     | Email                      |
-| :----------- | ---------- | -------------------------- |
-| Ashish Verma | 9795828234 | ashishkv.2016@gmail.com    |
-| Amit Kumar   | 9116260192 | amit9116260192@gmail.com   |
-| Priyanshu    | 7482903101 | priyanshuraj6649@gmail.com |
+- Ashish Verma ([GitHub](https://github.com/verma-verse))
+- Amit Kumar
+- Priyanshu Raj ([GitHub](https://github.com/codechampriyanshu))
 
 ### Features
 
@@ -36,6 +34,27 @@ MERN
 
 - socket.io - for realtime sharing
 - express - for creating server
-- moongoose- For smoothning the mongodb operations
-- dotenv - for storing secret api keys
-- bcrypt - for genrating tockens
+- moongoose- For MongoDB data access
+- dotenv - for loading environment variables
+- bcrypt - for password hashing
+
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[React client] <-->|HTTP / Socket.IO| B[Express server]
+    B <-->|Mongoose| C[(MongoDB)]
+    B <-->|Socket.IO| D[Other connected clients]
+```
+
+## Local development
+
+This is a 2022 college project. Use a Node.js version compatible with the checked-in lockfiles and an isolated MongoDB database. The original dependencies have not been upgraded.
+
+1. Install server dependencies: `cd server && npm ci`.
+2. Set `DB` to a local MongoDB connection URI in a local `.env` file. Inspect the server authentication and mail configuration for any additional required environment variables; use development-only credentials.
+3. Start the backend with `npm start` from `server/` (the `PORT` variable controls the listen port).
+4. In a separate terminal, run `cd client && npm ci && npm start`. Check the client API configuration and point it at your local server rather than any deployed service.
+
+The client build can be checked with `npm run build`. The server currently has no implemented npm test command. Do not deploy this historical prototype without reviewing dependencies, authentication, CORS and access control.
